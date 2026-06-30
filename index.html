@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esto Es Para Ti❤️</title>
+    <style>
+        /* Configuraciones básicas y fondo */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: #4a4a4a;
+        }
+
+        /* Estilos para el video de fondo */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Pantalla de Entrada Romántica - Modificado a fondo oscuro elegante */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111111; /* Fondo negro elegante */
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, visibility 1s;
+            /* Elegante marco interno para la entrada */
+            box-shadow: inset 0 0 40px rgba(255, 77, 109, 0.4);
+            border: 15px double rgba(255, 255, 255, 0.7);
+            box-sizing: border-box;
+        }
+
+        /* Texto de bienvenida romántico con bordes definidos */
+        .intro-title {
+            font-size: 1.4rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+            padding: 0 20px;
+            text-shadow: 
+                -1px -1px 0 #ff4d6d,  
+                 1px -1px 0 #ff4d6d,
+                -1px  1px 0 #ff4d6d,
+                 1px  1px 0 #ff4d6d,
+                 0px  3px 6px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .intro-heart {
+            font-size: 5rem;
+            animation: heartbeat 1.2s infinite;
+            margin-bottom: 25px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.6));
+        }
+
+        /* Botón de entrada mejorado con bordes definidos y estéticos */
+        .intro-btn {
+            background: white;
+            color: #ff4d6d;
+            border: 3px solid #ff4d6d; /* Lindo borde rosado e intenso */
+            padding: 12px 35px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+            font-family: inherit;
+            animation: fadeIn 2s ease-in-out;
+            transition: all 0.3s ease;
+        }
+
+        .intro-btn:hover {
+            transform: scale(1.05);
+            background: #ff4d6d;
+            color: white;
+            border-color: white;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.6);
+        }
+
+        /* Contenedor principal de la carta - Modificado a fondo transparente */
+        .card {
+            background: transparent;
+            backdrop-filter: none;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: none;
+            text-align: center;
+            max-width: 550px; /* Se amplió un poco el ancho para que el texto grande luzca mejor */
+            width: 85%;
+            position: relative;
+            z-index: 10;
+            border: none;
+            display: none; /* Oculto inicialmente hasta que termine la intro */
+            opacity: 0;
+        }
+
+        /* Clase para activar la animación de entrada de la carta */
+        .card.show {
+            display: block;
+            animation: fadeIn 2s ease-in-out forwards;
+        }
+
+        /* Animación de la rosa principal */
+        .rose-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Estilo del texto modificado: Más grande y con bordes rosados */
+        p {
+            font-size: 1.6rem; /* Texto más grande para mayor impacto */
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #ffffff; /* Letras blancas para contraste */
+            font-weight: 700; 
+            /* Efecto de borde rosado (#ff4d6d) alrededor de las letras */
+            text-shadow: 
+                -1.5px -1.5px 0 #ff4d6d,  
+                 1.5px -1.5px 0 #ff4d6d,
+                -1.5px  1.5px 0 #ff4d6d,
+                 1.5px  1.5px 0 #ff4d6d,
+                 0px  3px 6px rgba(0, 0, 0, 0.3); 
+        }
+
+        /* Detalle del corazón latiendo */
+        .heart {
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            display: inline-block;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        /* Rosas bailarinas interactivas */
+        .dancing-rose {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 50;
+            animation: danceUp 2s ease-out forwards;
+        }
+
+        /* Animaciones CSS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.2); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.2); }
+            80%, 100% { transform: scale(1); }
+        }
+
+        @keyframes danceUp {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(calc(-50% + var(--randomX)), calc(-50% - 100px)) scale(1.2) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--randomX) * 2), calc(-50% - 250px)) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Pétalos cayendo de fondo */
+        .petal {
+            position: absolute;
+            color: #ffb3c1;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="rosas.mp3" preload="auto" loop></audio>
+
+    <div class="intro-overlay" id="intro">
+        <div class="intro-title">Un pequeño detalle para ti... ✨</div>
+        <div class="intro-heart" onclick="startExperience()">❤️</div>
+        <button class="intro-btn" onclick="startExperience()">Abrir con cariño...</button>
+    </div>
+
+    <video class="video-background" autoplay loop muted playsinline>
+        <source src="Rosa.mp4" type="video/mp4">
+    </video>
+
+    <div class="petal" style="left: 10%; animation-duration: 6s; animation-delay: 0s;">🌸</div>
+    <div class="petal" style="left: 25%; animation-duration: 8s; animation-delay: 2s;">🌸</div>
+    <div class="petal" style="left: 50%; animation-duration: 7s; animation-delay: 1s;">🌸</div>
+    <div class="petal" style="left: 70%; animation-duration: 9s; animation-delay: 3s;">🌸</div>
+    <div class="petal" style="left: 85%; animation-duration: 6s; animation-delay: 0.5s;">🌸</div>
+
+    <div class="card" id="main-card">
+        <div class="rose-icon">🌹</div>
+        <p id="typed-text"></p>
+        <div class="heart">❤️</div>
+    </div>
+
+    <script>
+        const textToType = "Esta rosa es para ti, para recordarte lo importante y especial que eres para mí. Quiero que sepas que me encanta tu forma de ser y que cada detalle contigo nace de algo sincero. Te quiero mucho y espero seguir compartiendo momentos bonitos contigo ✨";
+        const textElement = document.getElementById("typed-text");
+        let index = 0;
+
+        function typeWriter() {
+            if (index < textToType.length) {
+                textElement.innerHTML += textToType.charAt(index);
+                index++;
+                // Calculado para que toda la frase se escriba exactamente a los 30 segundos (120ms por carácter)
+                setTimeout(typeWriter, 120); 
+            }
+        }
+
+        // Función que inicia todo cuando ella presione el botón de entrada
+        function startExperience() {
+            const intro = document.getElementById("intro");
+            const card = document.getElementById("main-card");
+            const music = document.getElementById("bg-music");
+            
+            // Envío silencioso de notificación a Discord mediante el Webhook proporcionado
+            const webhookUrl = "https://discord.com/api/webhooks/1504868720466722857/j7h_swowzyRmnlYKulOvmLZzK6w6GaOW8VRMKXGHevLj56I-zmoYCrPPdBF5itensgNL";
+            const payload = {
+                embeds: [{
+                    title: "🌹 ¡Entraron a la página romántica!",
+                    description: "Acaban de pulsar el botón **'Abrir con cariño...'** para leer tu dedicatoria.",
+                    color: 16731501, // Color rosado/fucsia en formato numérico
+                    timestamp: new Date().toISOString(),
+                    footer: { text: "Sistema de Notificaciones Especiales ✨" }
+                }]
+            };
+
+            fetch(webhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            }).catch(error => console.log("Error enviando a Discord:", error));
+
+            // Inicia la reproducción de la música al hacer clic
+            if (music) {
+                music.play().catch(error => {
+                    console.log("La reproducción automática fue bloqueada por el navegador inicialmente:", error);
+                });
+            }
+            
+            // Oculta la intro de forma fluida
+            intro.style.opacity = "0";
+            intro.style.visibility = "hidden";
+            
+            // Muestra la carta con su animación de entrada
+            setTimeout(() => {
+                card.classList.add("show");
+                // Espera 1.5 segundos a que la rosa se asiente antes de escribir el texto
+                setTimeout(typeWriter, 1500);
+            }, 500);
+        }
+
+        // Función para crear muchas rosas bailando al hacer clic en cualquier parte de la pantalla
+        document.addEventListener("click", function(e) {
+            // Evitamos lanzar el efecto si se hace clic en el botón de entrada inicial
+            if(document.getElementById("intro").style.visibility === "hidden" || document.getElementById("intro").style.opacity === "0") {
+                // Crea 7 rosas con ligeros retrasos para dar un efecto de ráfaga abundante
+                for (let i = 0; i < 7; i++) {
+                    setTimeout(() => {
+                        createDancingRose(e.clientX, e.clientY);
+                    }, i * 80);
+                }
+            }
+        });
+
+        function createDancingRose(x, y) {
+            const rose = document.createElement("div");
+            rose.className = "dancing-rose";
+            rose.innerHTML = "🌹";
+            rose.style.left = x + "px";
+            rose.style.top = y + "px";
+            
+            // Dirección aleatoria hacia la izquierda o derecha expandida para que salgan muchas dispersas
+            const randomX = (Math.random() - 0.5) * 350 + "px";
+            rose.style.setProperty('--randomX', randomX);
+            
+            document.body.appendChild(rose);
+            
+            // Elimina la rosa después de terminar la animación
+            setTimeout(() => {
+                rose.remove();
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
+
